@@ -22,6 +22,14 @@ environment variable to use a different port.
 | GET | `/api/sensors` | All five sample sensors |
 | GET | `/api/sensors/:id` | A sensor by ID, or `404` if it does not exist |
 
+## Live deployment
+
+The API is deployed on Render at
+<https://acoustic-watch-server-m2x5.onrender.com>.
+
+- <https://acoustic-watch-server-m2x5.onrender.com/api/sensors>
+- <https://acoustic-watch-server-m2x5.onrender.com/api/sensors/1>
+
 Example requests:
 
 ```bash
