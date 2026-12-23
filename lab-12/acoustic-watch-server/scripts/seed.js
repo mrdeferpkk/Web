@@ -15,7 +15,8 @@ async function seed() {
 
 seed()
   .catch((error) => {
-    console.error("Seed failed:", error.name);
+    console.error("Seed failed:", error.name, error.codeName || error.code || "");
+    if (error.message) console.error(error.message);
     process.exitCode = 1;
   })
   .finally(() => mongoose.disconnect());
