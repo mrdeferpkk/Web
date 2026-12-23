@@ -34,3 +34,22 @@ npm run dev
 | `MONGODB_DB` | `acoustic_guard` |
 | `SEED_ON_START` | `true` лише для початкового наповнення |
 | `CORS_ORIGIN` | адреса Angular-клієнта |
+
+## Результати перевірки
+
+| Ендпоінт | Результат |
+| --- | --- |
+| `/health` | Сервер і MongoDB працюють |
+| `/api/sensors?page=1&limit=10` | Отримано 10 документів із загальним total 30 |
+| `/api/sensors/statistics/summary` | 30 датчиків: 15 active, 10 inactive, 5 maintenance |
+| `/api/sensors/statistics/by-location` | Повернуто статистику для п'яти міст |
+| `/api/sensors/statistics/by-status` | Повернуто 15/10/5 за статусами |
+| `/api/sensors/statistics/low-battery` | Повернуто 5 критичних датчиків |
+| `/api/sensors/statistics/top-noise?limit=5` | Повернуто п'ять датчиків із найбільшим шумом |
+
+Усі перевірені CRUD-операції також успішні:
+
+- POST тимчасового датчика: 201 Created.
+- PUT тимчасового датчика: 200 OK.
+- DELETE тимчасового датчика: 204 No Content.
+- Повторний GET видаленого датчика: 404 Not Found.
