@@ -1,11 +1,37 @@
 import express from "express";
+import cors from "cors";
+import mongoose from "mongoose";
 import routes from "./routes/sensor.routes.js";
 
 const app = express();
 app.use(express.json({ limit: "32kb" }));
 
-app.get("/", (req, res) => res.json({ service: "Acoustic Guard" }));
-app.get("/health", (req, res) => res.json({ status: "ok" }));
+if (process.env.CORS_ORIGIN) {
+  app.use(cors({
+    origin: process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()),
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
+  }));
+} else {
+  app.use(cors());
+}
+
+app.get("/", (req, res) => res.json({
+  service: "Acoustic Guard",
+  endpoints: [
+    "/health",
+    "/api/sensors",
+    "/api/sensors/search",
+    "/api/sensors/statistics/summary",
+    "/api/sensors/statistics/by-location",
+    "/api/sensors/statistics/by-status",
+    "/api/sensors/statistics/low-battery",
+    "/api/sensors/statistics/top-noise"
+  ]
+}));
+app.get("/health", (req, res) => res.json({
+  status: "ok",
+  database: mongoose.connection.readyState === 1 ? "connected" : "disconnected"
+}));
 app.use("/api/sensors", routes);
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));
 

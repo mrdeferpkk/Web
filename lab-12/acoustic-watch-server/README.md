@@ -1,41 +1,66 @@
-# Acoustic Watch MongoDB API
+# Acoustic Guard MongoDB API
 
-Express API for the Acoustic Watch sensor project.
+Сервер лабораторної роботи №12 для проєкту «Акустична варта».
 
-## Run locally
+## Встановлення
 
-Requires Node.js 18.11 or later.
+Потрібні Node.js 20.19+ та доступ до MongoDB Atlas.
 
 ```bash
 npm install
+cp .env.example .env
+npm run seed
 npm run dev
 ```
 
-The server listens on `http://localhost:3000` by default. Set the `PORT`
-environment variable to use a different port.
+У `.env` задайте реальний `MONGODB_URI`. Не комітьте `.env`.
 
-## Endpoints
+## Основні маршрути
 
-| Method | Path | Result |
+| Метод | Маршрут | Опис |
 | --- | --- | --- |
-| GET | `/` | API running message |
-| GET | `/api/sensors` | All sensors; supports `status` and `district` query filters |
-| GET | `/api/sensors/stats` | Sensor totals, status counts, and average noise level |
-| GET | `/api/sensors/:id` | A sensor by ID, or `404` if it does not exist |
-| POST | `/api/sensors` | Create a sensor |
-| PUT | `/api/sensors/:id` | Fully update a sensor |
-| DELETE | `/api/sensors/:id` | Delete a sensor |
+| GET | `/health` | Статус сервера та MongoDB |
+| GET | `/api/sensors` | Список, пошук і пагінація |
+| GET | `/api/sensors/:id` | Датчик за ObjectId |
+| POST | `/api/sensors` | Створення датчика |
+| PUT або PATCH | `/api/sensors/:id` | Оновлення датчика |
+| DELETE | `/api/sensors/:id` | Видалення датчика |
+| GET | `/api/sensors/statistics/summary` | Загальна статистика |
+| GET | `/api/sensors/statistics/by-location` | Статистика за містами |
+| GET | `/api/sensors/statistics/by-status` | Статистика за статусами |
+| GET | `/api/sensors/statistics/low-battery` | Датчики із зарядом нижче 20% |
+| GET | `/api/sensors/statistics/top-noise` | Найгучніші датчики |
 
-Example requests:
+## Приклади
 
-```bash
-curl http://localhost:3000/api/sensors
-curl http://localhost:3000/api/sensors/1
+```text
+GET /api/sensors?status=active&page=1&limit=10
+GET /api/sensors/search?location=Львів&minNoise=40&page=1&limit=5
+GET /api/sensors/statistics/top-noise?limit=5
 ```
 
-## Deploy to Render
+## Render
 
-Create a **Web Service** connected to this repository and set its **Root
-Directory** to `lab-11/acoustic-watch-server`. Use `npm install` as the build
-command and `npm start` as the start command. The server reads Render's `PORT`
-environment variable and listens on `0.0.0.0`.
+Root Directory: `lab-12/acoustic-watch-server`
+
+Build Command:
+
+```text
+npm install
+```
+
+Start Command:
+
+```text
+npm start
+```
+
+Environment variables:
+
+```text
+PORT=3000
+MONGODB_URI=<URI Atlas>
+MONGODB_DB=acoustic_guard
+SEED_ON_START=true
+CORS_ORIGIN=http://localhost:4200
+```

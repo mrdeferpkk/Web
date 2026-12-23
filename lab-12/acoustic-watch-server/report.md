@@ -24,3 +24,13 @@ npm run dev
 ```
 
 Заповніть `MONGODB_URI` у `.env`. Секрети не додавайте до репозиторію.
+
+## Параметри Render
+
+| Змінна | Значення |
+| --- | --- |
+| `PORT` | `3000` |
+| `MONGODB_URI` | URI підключення MongoDB Atlas |
+| `MONGODB_DB` | `acoustic_guard` |
+| `SEED_ON_START` | `true` лише для початкового наповнення |
+| `CORS_ORIGIN` | адреса Angular-клієнта |
