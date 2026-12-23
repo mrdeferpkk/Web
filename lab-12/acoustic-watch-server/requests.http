@@ -1,0 +1,23 @@
+### Health
+GET http://localhost:3000/health
+
+### Sensors
+GET http://localhost:3000/api/sensors
+
+### Filtered and paginated
+GET http://localhost:3000/api/sensors?status=active&location=Львів&page=1&limit=10
+
+### Summary
+GET http://localhost:3000/api/sensors/statistics/summary
+
+### By location
+GET http://localhost:3000/api/sensors/statistics/by-location
+
+### By status
+GET http://localhost:3000/api/sensors/statistics/by-status
+
+### Low battery
+GET http://localhost:3000/api/sensors/statistics/low-battery
+
+### Top noise
+GET http://localhost:3000/api/sensors/statistics/top-noise?limit=5
