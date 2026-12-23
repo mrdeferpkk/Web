@@ -1,27 +1,31 @@
-import "dotenv/config";
-import fs from "node:fs";
-import app from "./app.js";
-import { connectDatabase } from "./config/database.js";
-import Sensor from "./models/sensor.model.js";
-
-const data = JSON.parse(fs.readFileSync(new URL("../data/sensors.json", import.meta.url), "utf8"));
-
+require('dotenv').config();
+const mongoose = require('mongoose');
+const app = require('./app');
+const connectDatabase = require('./config/database');
+const Sensor = require('./models/sensor.model');
+const { seedIfEmpty } = require('./services/seed');
 async function start() {
   await connectDatabase();
-
-  if (process.env.SEED_ON_START === "true") {
-    await Sensor.deleteMany({ name: { $in: data.map((item) => item.name) } });
-    await Sensor.insertMany(data);
-    console.log(`Inserted ${data.length} demo sensors`);
-  }
-
+  await Sensor.init();
+  if (process.env.SEED_ON_START === 'true') await seedIfEmpty();
   const port = process.env.PORT || 3000;
-  app.listen(port, "0.0.0.0", () => {
-    console.log(`HTTP port ${port}`);
-  });
+  const server = app.listen(port, '0.0.0.0', () => console.log(`HTTP port ${port}`));
+  let stopping = false;
+  function shutdown() {
+    if (stopping) return;
+    stopping = true;
+    const timeout = setTimeout(() => process.exit(1), 10000);
+    timeout.unref();
+    server.close(async () => {
+      try { await mongoose.disconnect(); process.exit(0); }
+      catch { process.exit(1); }
+    });
+  }
+  process.on('SIGTERM', shutdown);
+  process.on('SIGINT', shutdown);
 }
-
-start().catch((error) => {
-  console.error("Startup failed:", error.name);
+start().catch(err => {
+  console.error('Startup failed:', err.name, err.name === 'MongooseServerSelectionError'
+    ? '(check Atlas Network Access, credentials and cluster status)' : '');
   process.exit(1);
 });
