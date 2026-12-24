@@ -7,8 +7,8 @@
 
 - GitHub: https://github.com/mrdeferpkk/Web
 - Angular Static Site: https://acoustic-watch-lab13.onrender.com
-- REST API: https://acoustic-watch-server-m2x5.onrender.com
-- Angular production API: https://acoustic-watch-server-m2x5.onrender.com/api/sensors
+- REST API: https://acoustic-guard-api.onrender.com
+- Angular production API: https://acoustic-guard-api.onrender.com/api/sensors
 
 У GitHub фактична назва репозиторію — `Web`; у методичних вказівках вона
 названа `web-programming`, тому посилання наведено на цей репозиторій.
@@ -55,10 +55,12 @@
 - `01-main.png` — головна сторінка та статистика;
 - `02-edit.png` — редагування датчика;
 - `03-filter.png` — пошук і фільтрація;
-- `04-live-site.png` — live Static Site після перезавантаження `/sensors`.
+- `04-live-site.png` — live Static Site після перезавантаження `/sensors`;
+- `05-dashboard.png` — dashboard live Static Site;
+- `06-network.png` — реальний журнал Network-запитів live Static Site;
+- `07-atlas.png` — MongoDB Atlas Data Explorer, база `acoustic_guard`, колекція `sensors`.
 
-Для повної методичної демонстрації також можна додати окремі скріншоти
-Dashboard, Network і Atlas без URI, паролів і токенів.
+Скріншоти Dashboard, Network і Atlas збережено без URI, паролів і токенів.
 
 ## Висновок
 
